@@ -2,7 +2,10 @@
   "name": "robey-productions",
   "private": true,
   "scripts": {
-    "test": "playwright test"
+    "test": "playwright test",
+    "test:wcag": "node .wcag/check.cjs",
+    "build": "node .wcag/release.cjs",
+    "prepublishOnly": "node .wcag/release.cjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
