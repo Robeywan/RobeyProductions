@@ -1,21 +1,31 @@
+---
+layout: null
+permalink: /install.html
+title: Install Robey Productions
+description: Open the history collection from your home screen or apps menu.
+site_index: true
+---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183f30">
-  <title>Install Robey Productions</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <title>{{ page.title | escape }}</title>
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="manifest" href="/app.webmanifest">
   <link rel="icon" type="image/x-icon" href="/favicon.ico?v=gold-1" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=gold-1" sizes="180x180">
   <script src="/install-app.js" defer></script>
+  {% include structured-data.html %}
   <style>
     * { box-sizing:border-box; }
     body { margin:0; background:#183f30; color:#203a2d; font:16px/1.55 Arial, Helvetica, sans-serif; }
     main { width:min(600px,calc(100% - 32px)); margin:clamp(16px,5vw,58px) auto; padding:clamp(22px,5vw,38px); background:#f8f5ec; }
     a { color:inherit; text-underline-offset:3px; }
     a:focus-visible,button:focus-visible { outline:3px solid #a45b29; outline-offset:4px; }
-    .home-link { font-size:14px; }
+    .site-links { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:14px; }
     header { margin-top:24px; }
     header img { display:block; border-radius:12px; }
     h1 { margin:12px 0 8px; font:700 clamp(27px,5vw,36px)/1.15 Georgia, 'Times New Roman', serif; }
@@ -30,11 +40,14 @@
 </head>
 <body>
   <main>
-    <a class="home-link" href="/">← Robey Productions home</a>
+    <nav class="site-links" aria-label="Site navigation">
+      <a href="/">← Robey Productions home</a>
+      <a href="/content-index.html">Content index</a>
+    </nav>
     <header>
       <img src="/assets/app-icon-192.png" alt="" width="64" height="64">
       <h1>Install Robey Productions</h1>
-      <p>Open the history collection from your home screen or apps menu.</p>
+      <p>{{ page.description | escape }}</p>
     </header>
     <button type="button" data-install-trigger hidden>Install app</button>
     <p data-install-success role="status" hidden>Robey Productions is installed.</p>

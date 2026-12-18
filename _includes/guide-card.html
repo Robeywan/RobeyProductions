@@ -1,0 +1,25 @@
+{% assign guide = include.guide %}
+<li id="{{ guide.id | escape }}">
+  <a class="site-card {{ guide.card_style | escape }}" href="{{ guide.url | escape }}">
+    <figure class="card-art">
+      {% for image in guide.images %}
+        {% assign image_credit = site.data.image_credits | where: "id", image.credit | first %}
+        <img{% if image.class %} class="{{ image.class | escape }}"{% endif %} src="{{ '/assets/' | append: image_credit.file | relative_url }}"{% if image.width %} width="{{ image.width }}"{% endif %}{% if image.height %} height="{{ image.height }}"{% endif %} alt="{{ image.alt | escape }}"{% if image.lazy %} loading="lazy"{% endif %}>
+      {% endfor %}
+      {% if guide.caption %}<figcaption class="image-note">{{ guide.caption | escape }}</figcaption>{% endif %}
+    </figure>
+    <div class="card-content">
+      <p class="card-category">{{ guide.category | escape }}</p>
+      <h3{% if guide.platform %} class="study-guide-title"{% endif %} id="{{ guide.card_style | escape }}-card-title">{% for line in guide.title_lines %}{{ line | escape }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</h3>
+      <p class="card-description">{{ guide.description | escape }}</p>
+      <div class="card-bottom">
+        {% if guide.domain_parts %}
+          <span class="domain" id="{{ guide.card_style | escape }}-card-domain">{% for part in guide.domain_parts %}{{ part | escape }}{% unless forloop.last %}<wbr>{% endunless %}{% endfor %}</span>
+        {% else %}
+          <span class="study-guide-platform">{{ guide.platform | escape }}</span>
+        {% endif %}
+        <span class="arrow" aria-hidden="true">↗</span>
+      </div>
+    </div>
+  </a>
+</li>

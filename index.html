@@ -1,18 +1,28 @@
+---
+layout: null
+permalink: /
+title: Robey Productions | History Study Guides
+nav_title: Robey Productions home
+description: A free archive of history study guides for students, teachers, researchers and anyone curious about the past. Explore any of the growing historical websites.
+schema_type: CollectionPage
+site_index: true
+---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A free archive of history study guides for students, teachers, researchers and anyone curious about the past. Explore any of the growing historical websites.">
+  <meta name="description" content="{{ page.description | escape }}">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#183f30">
-  <title>Robey Productions | History Study Guides</title>
-  <link rel="canonical" href="https://robeyproductions.com/">
+  <title>{{ page.title | escape }}</title>
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="manifest" href="/app.webmanifest">
   <link rel="icon" type="image/x-icon" href="/favicon.ico?v=gold-1" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" href="/favicon-96.png?v=gold-1" sizes="96x96">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=gold-1" sizes="180x180">
   <script src="/install-app.js" defer></script>
+  {% include structured-data.html %}
   <style>
     :root { --green:#183f30; --ink:#203a2d; --muted:#526057; --paper:#f8f5ec; --line:#d7d3c6; --banner-gold:#c9a34b; --banner-red:#a02a29; }
     * { box-sizing:border-box; }
@@ -127,7 +137,9 @@
     .credits li { padding:0 0 9px; break-inside:avoid; }
     .credits a { text-decoration-thickness:1px; text-underline-offset:3px; }
     .credits a:focus-visible,.credits summary:focus-visible { outline-color:#fff; }
-    .page-end { height:40px; }
+    .site-footer { display:flex; justify-content:center; margin:16px auto 0; padding-bottom:40px; }
+    .site-footer nav { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+    .site-footer a { background:var(--green); color:#fff; padding:6px 13px; font-size:12px; line-height:1.5; text-underline-offset:3px; }
     @media (min-width:1024px) { .site-list { grid-template-columns:repeat(3,minmax(0,1fr)); } }
     @media (min-width:1700px) { .shell { width:min(1330px,calc(100% - 140px)); } .card-art { height:275px; } }
     @media (max-width:1000px) {
@@ -169,7 +181,7 @@
     }
     @media (max-width:370px) { h1 { font-size:27px; } .card-content { padding:22px 20px; } h3 { font-size:27px; } .domain { font-size:18px; } }
     @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
-    @media print { .backdrop,.skip,.install-link,.image-note,.credits,.page-end { display:none; } body { background:white; } .shell { width:100%; } .masthead { box-shadow:none; } .site-list { gap:15px; } .site-card { box-shadow:none; break-inside:avoid; } .card-art { height:170px; } }
+    @media print { .backdrop,.skip,.install-link,.image-note,.credits,.site-footer { display:none; } body { background:white; } .shell { width:100%; } .masthead { box-shadow:none; } .site-list { gap:15px; } .site-card { box-shadow:none; break-inside:avoid; } .card-art { height:170px; } }
   </style>
 </head>
 <body>
@@ -189,159 +201,30 @@
     <p class="masthead-introduction">A free archive of history study guides for students, teachers, researchers and anyone curious about the past. Explore any of the growing historical websites.</p>
     <a class="install-link" href="/install.html" data-install-trigger>Install app</a>
   </header>
-  <main id="main" class="shell">
+  <main id="main" class="shell" tabindex="-1">
     <section class="collection" id="collection" aria-labelledby="collection-title">
       <div class="section-heading"><h2 id="collection-title">Explore the collection</h2><p>New history projects will be added as the collection grows.</p></div>
-      <!-- To add a project, copy a list item and update its destination, text, image, and image credit. -->
-      <ul class="site-list">
-        <li>
-          <a class="site-card indigenous" href="https://IndigenousNorthAmerica.org">
-            <figure class="card-art">
-              <img src="assets/indigenous-art.jpg" width="507" height="893" alt="Anishinaabe (Ojibwe) bandolier bag decorated with colorful floral beadwork.">
-              <figcaption class="image-note">ANISHINAABE (OJIBWE) BEADWORK</figcaption>
-            </figure>
-            <div class="card-content">
-              <p class="card-category">Peoples &amp; cultures</p>
-              <h3>Indigenous<br>North America</h3>
-              <p class="card-description">Explore the histories of Indigenous peoples across North America.</p>
-              <div class="card-bottom"><span class="domain">Indigenous<wbr>NorthAmerica.org</span><span class="arrow" aria-hidden="true">↗</span></div>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a class="site-card military" href="https://TheAmericanMilitaryRecord.org">
-            <figure class="card-art">
-              <img src="assets/military.jpg" alt="American troops leave a landing craft and wade toward Omaha Beach on D-Day, June 6, 1944.">
-              <figcaption class="image-note">NORMANDY · JUNE 6, 1944</figcaption>
-            </figure>
-            <div class="card-content">
-              <p class="card-category">Service &amp; history</p>
-              <h3>The American<br>Military Record</h3>
-              <p class="card-description">Explore American military history.</p>
-              <div class="card-bottom"><span class="domain">TheAmerican<wbr>MilitaryRecord.org</span><span class="arrow" aria-hidden="true">↗</span></div>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a class="site-card politics" href="https://AmericanPoliticalHistory.org">
-            <figure class="card-art">
-              <img class="washington-portrait" src="assets/washington.jpg" alt="Historic photographic reproduction of Gilbert Stuart’s portrait of George Washington.">
-              <img class="lincoln-portrait" src="assets/lincoln.jpg" alt="Portrait photograph of Abraham Lincoln, 1863.">
-              <figcaption class="image-note">PRESIDENTS &amp; POLITICAL HISTORY</figcaption>
-            </figure>
-            <div class="card-content">
-              <p class="card-category">Politics &amp; the presidency</p>
-              <h3>American<br>Political History</h3>
-              <p class="card-description">Explore American political history.</p>
-              <div class="card-bottom"><span class="domain">American<wbr>PoliticalHistory.org</span><span class="arrow" aria-hidden="true">↗</span></div>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a class="site-card library" href="https://pfingstenlibrary.com/">
-            <figure class="card-art">
-              <img src="assets/pfingsten-library.jpg" width="1536" height="1024" alt="" loading="lazy">
-            </figure>
-            <div class="card-content">
-              <p class="card-category">Books &amp; reading</p>
-              <h3>Pfingsten<br>Family Library</h3>
-              <p class="card-description">A place for the Pfingsten family to share books, reading notes, and memories.</p>
-              <div class="card-bottom"><span class="domain">Pfingsten<wbr>Library.com</span><span class="arrow" aria-hidden="true">↗</span></div>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a class="site-card religion" href="https://religionofamerica.org/" aria-labelledby="religion-card-title religion-card-domain">
-            <figure class="card-art">
-              <img src="assets/worlds-parliament-of-religions.jpg" width="960" height="439" alt="Delegates gathered onstage at the 1893 World’s Parliament of Religions in Chicago." loading="lazy">
-              <figcaption class="image-note">WORLD’S PARLIAMENT OF RELIGIONS · 1893</figcaption>
-            </figure>
-            <div class="card-content">
-              <p class="card-category">Faith &amp; society</p>
-              <h3 id="religion-card-title">Religion of America</h3>
-              <p class="card-description">Explore religious history and changing beliefs in America by year and by state.</p>
-              <div class="card-bottom"><span class="domain" id="religion-card-domain">ReligionOfAmerica.org</span><span class="arrow" aria-hidden="true">↗</span></div>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a class="site-card immigration" href="https://americanimmigrationhistory.com/" aria-labelledby="immigration-card-title immigration-card-domain">
-            <figure class="card-art">
-              <img src="assets/arriving-at-ellis-island.jpg" width="1024" height="699" alt="Immigrants, including a child, carrying luggage outside the Ellis Island immigration station." loading="lazy">
-              <figcaption class="image-note">ARRIVING AT ELLIS ISLAND · C. 1915–20</figcaption>
-            </figure>
-            <div class="card-content">
-              <p class="card-category">Migration &amp; settlement</p>
-              <h3 id="immigration-card-title">American Immigration History</h3>
-              <p class="card-description">Trace immigration to America from the colonial era onward by year and by state.</p>
-              <div class="card-bottom"><span class="domain" id="immigration-card-domain">AmericanImmigrationHistory.com</span><span class="arrow" aria-hidden="true">↗</span></div>
-            </div>
-          </a>
-        </li>
-        <li id="railroad">
-          <a class="site-card railroad" href="https://transcontinental-railroad-construction-atlas.george-robey.chatgpt.site/" aria-labelledby="railroad-card-title">
-            <figure class="card-art">
-              <img src="assets/humboldt-railhead.jpg" width="1200" height="597" alt="Central Pacific crews working at the end of the tracks on Nevada’s Humboldt Plains." loading="lazy">
-              <figcaption class="image-note">CENTRAL PACIFIC TRACK CREWS · 1865–69</figcaption>
-            </figure>
-            <div class="card-content">
-              <p class="card-category">Railroads &amp; engineering</p>
-              <h3 class="study-guide-title" id="railroad-card-title">Transcontinental Railroad Construction</h3>
-              <p class="card-description">Follow the building of the first transcontinental railroad month by month from 1863 to 1869.</p>
-              <div class="card-bottom"><span class="study-guide-platform">ChatGPT study guide</span><span class="arrow" aria-hidden="true">↗</span></div>
-            </div>
-          </a>
-        </li>
-        <li id="indigenous-south-america">
-          <a class="site-card south-america" href="https://robeys-atlas-indigenous-south-america.calmlamp34.chatgpt.site/" aria-labelledby="south-america-card-title">
-            <figure class="card-art">
-              <img src="assets/mapuche-family-1890.jpg" width="960" height="1566" alt="A Mapuche family of five poses for a portrait around 1890." loading="lazy">
-              <figcaption class="image-note">MAPUCHE FAMILY · C. 1890</figcaption>
-            </figure>
-            <div class="card-content">
-              <p class="card-category">Peoples &amp; cultures</p>
-              <h3 class="study-guide-title" id="south-america-card-title">Indigenous South America</h3>
-              <p class="card-description">Browse an interactive map of South America and an alphabetical directory of its Indigenous peoples.</p>
-              <div class="card-bottom"><span class="study-guide-platform">ChatGPT study guide</span><span class="arrow" aria-hidden="true">↗</span></div>
-            </div>
-          </a>
-        </li>
-        <li id="americas-enslaved">
-          <a class="site-card enslaved" href="https://americas-enslaved.george-robey.chatgpt.site/" aria-labelledby="enslaved-card-title">
-            <figure class="card-art">
-              <img src="assets/douglass.jpg" width="665" height="1024" alt="Seated portrait of Frederick Douglass, 1870." loading="lazy">
-              <figcaption class="image-note">FREDERICK DOUGLASS · 1870</figcaption>
-            </figure>
-            <div class="card-content">
-              <p class="card-category">Slavery &amp; emancipation</p>
-              <h3 class="study-guide-title" id="enslaved-card-title">America's Enslaved</h3>
-              <p class="card-description">Explore the lives of enslaved people across North America through a directory, a map, a timeline and original records.</p>
-              <div class="card-bottom"><span class="study-guide-platform">ChatGPT study guide</span><span class="arrow" aria-hidden="true">↗</span></div>
-            </div>
-          </a>
-        </li>
+      <ul class="site-list" role="list">
+        {% for guide in site.data.guides %}
+          {% include guide-card.html guide=guide %}
+        {% endfor %}
       </ul>
     </section>
     <details class="credits" id="image-credits">
       <summary>Historical images &amp; credits</summary>
       <p class="credit-intro">Historical photographs and museum artworks come from public collections. Three decorative card backgrounds were created with AI for Robey Productions.</p>
       <ul>
-        <li><a href="https://www.clevelandart.org/art/1982.61">Bandolier (Shoulder) Bag</a>, Anishinaabe (Ojibwe), 1880s? The Cleveland Museum of Art, James Albert and Mary Gardiner Ford Memorial Fund, 1982.61. CC0.</li>
-        <li><a href="https://www.clevelandart.org/art/1921.555">Banded Wearing Blanket (Diyugi)</a>, Navajo (Diné) or Zuni, c. 1880–90. The Cleveland Museum of Art, Gift of J. H. Wade, 1921.555. CC0.</li>
-        <li><a href="https://www.loc.gov/item/94506170/">Sitting Bull</a>, photographed by D. F. Barry, 1885. Library of Congress. No known restrictions on publication.</li>
-        <li><a href="https://www.loc.gov/resource/det.4a26121/">George Washington</a>, historic photographic reproduction of a Gilbert Stuart painting. Detroit Publishing Company collection, Library of Congress. No known restrictions on publication.</li>
-        <li><a href="https://www.loc.gov/item/2002725260/">Abraham Lincoln</a>, November 8, 1863. Library of Congress. No known restrictions on publication.</li>
-        <li><a href="https://www.archives.gov/research/still-pictures/military">Into the Jaws of Death</a>, Robert F. Sargent, U.S. Coast Guard, June 6, 1944. National Archives, 26-G-2343. Public domain.</li>
-        <li><a href="https://www.loc.gov/pictures/item/2016844711/">Suffrage parade</a>, March 3, 1913. Library of Congress. No known restrictions on publication.</li>
-        <li><a href="https://www.loc.gov/item/2004671911/">Frederick Douglass</a>, George Francis Schreiber, April 26, 1870. Library of Congress. No known restrictions on publication.</li>
-        <li>Library illustration from the <a href="https://pfingstenlibrary.com/">Pfingsten Family Library</a> homepage.</li>
-        <li><a href="https://dlg.usg.edu/record/nge_ngen_m-10216">World’s Parliament of Religions</a>, Chicago, 1893. Digital Library of Georgia and Wikimedia Commons. Public domain.</li>
-        <li><a href="https://www.loc.gov/item/2014710704/">Arriving at Ellis Island</a>, Bain News Service, c. 1915–20. Library of Congress, LC-DIG-ggbain-30547. No known restrictions on publication.</li>
-        <li><a href="https://exhibits.lib.usu.edu/items/show/19212">End of Track, on Humboldt Plains</a>, Alfred A. Hart, 1865–69. Library of Congress, via Utah State University Digital Exhibits. Public domain.</li>
-        <li><a href="https://www.memoriachilena.gob.cl/602/w3-article-99105.html">Mapuche family, c. 1890</a>, National Library of Chile, Memoria Chilena, MC0004280. Public domain.</li>
+        {% for credit in site.data.image_credits %}
+          <li><a href="{{ credit.source | escape }}">{{ credit.title | escape }}</a>. {{ credit.credit | escape }}</li>
+        {% endfor %}
       </ul>
     </details>
-    <div class="page-end" aria-hidden="true"></div>
   </main>
+  <footer class="site-footer shell">
+    <nav aria-label="Collection resources">
+      <a href="/content-index.html">Content index</a>
+      <a href="/content-index.html#image-sources">Historical image sources</a>
+    </nav>
+  </footer>
 </body>
 </html>

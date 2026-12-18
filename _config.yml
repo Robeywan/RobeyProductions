@@ -1,0 +1,17 @@
+title: Robey Productions
+url: https://robeyproductions.com
+baseurl: ""
+encoding: UTF-8
+exclude:
+  - AGENTS.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - package.json
+  - package-lock.json
+  - playwright.config.mjs
+  - playwright-report
+  - test-results
+  - tests
+  - node_modules
+  - vendor

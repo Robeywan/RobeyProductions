@@ -1,0 +1,105 @@
+---
+layout: null
+title: Content index | Robey Productions
+nav_title: Content index
+description: Browse the Robey Productions study guides, public pages, and historical image sources.
+schema_type: CollectionPage
+site_index: true
+image_source_index: true
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183f30">
+  <meta name="description" content="{{ page.description | escape }}">
+  <title>{{ page.title | escape }}</title>
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="/favicon.ico?v=gold-1">
+  <link rel="manifest" href="/app.webmanifest">
+  <script src="/install-app.js" defer></script>
+  {% include structured-data.html %}
+  <style>
+    * { box-sizing:border-box; }
+    body { margin:0; background:#183f30; color:#203a2d; font:16px/1.6 Arial, Helvetica, sans-serif; }
+    .sheet { width:min(760px,calc(100% - 32px)); margin:clamp(16px,5vw,58px) auto; padding:clamp(22px,5vw,38px); background:#f8f5ec; }
+    a { color:inherit; text-underline-offset:3px; overflow-wrap:anywhere; }
+    a:focus-visible { outline:3px solid #a45b29; outline-offset:4px; }
+    h1,h2,h3 { font-family:Georgia, 'Times New Roman', serif; line-height:1.25; }
+    h1 { margin:20px 0 8px; font-size:clamp(28px,5vw,40px); }
+    h2 { margin:30px 0 10px; font-size:26px; }
+    h3 { margin:0 0 5px; font-size:20px; }
+    p { margin:0 0 10px; }
+    nav ul { display:flex; flex-wrap:wrap; gap:6px 18px; list-style:none; padding:0; margin:0; }
+    .entries { list-style:none; margin:0; padding:0; }
+    .entries > li { padding:14px 0; border-top:1px solid #d7d3c6; }
+    .related { margin-bottom:0; font-size:14px; }
+    .related strong { margin-right:6px; }
+    .skip { position:fixed; left:16px; top:-100px; padding:10px 16px; background:#fff; z-index:1; }
+    .skip:focus { top:12px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="sheet">
+    <header>
+      <a href="{{ '/' | relative_url }}">Robey Productions home</a>
+      <h1>Content index</h1>
+      <nav aria-label="Index sections">
+        <ul>
+          <li><a href="#site-pages">Site pages</a></li>
+          <li><a href="#study-guides">Study guides and collections</a></li>
+          <li><a href="#image-sources">Historical image sources</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <section id="site-pages" aria-labelledby="site-pages-heading">
+        <h2 id="site-pages-heading">Site pages</h2>
+        {% assign public_pages = site.pages | where: "site_index", true | sort: "url" %}
+        <ul>
+          {% for public_page in public_pages %}
+            <li><a href="{{ public_page.url | relative_url }}"{% if public_page.url == page.url %} aria-current="page"{% endif %}>{{ public_page.nav_title | default: public_page.title | escape }}</a></li>
+          {% endfor %}
+        </ul>
+      </section>
+      <section id="study-guides" aria-labelledby="study-guides-heading">
+        <h2 id="study-guides-heading">Study guides and collections</h2>
+        <ul class="entries" role="list">
+          {% for guide in site.data.guides %}
+            {% assign title = guide.title_lines | join: ' ' %}
+            <li id="guide-{{ guide.id | escape }}">
+              <h3><a href="{{ guide.url | escape }}">{{ title | escape }}</a></h3>
+              <p>{{ guide.description | escape }}</p>
+              <p class="related">
+                <a href="{{ '/' | relative_url }}#{{ guide.id | escape }}">View {{ title | escape }} in the collection</a>
+              </p>
+              <p class="related">
+                <strong>Image sources</strong>
+                {% for image in guide.images %}
+                  {% assign credit = site.data.image_credits | where: "id", image.credit | first %}
+                  <a href="#source-{{ credit.id | escape }}">{{ credit.title | escape }}</a>{% unless forloop.last %} · {% endunless %}
+                {% endfor %}
+              </p>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+      <section id="image-sources" aria-labelledby="image-sources-heading">
+        <h2 id="image-sources-heading">Historical image sources</h2>
+        <ul class="entries" role="list">
+          {% for credit in site.data.image_credits %}
+            <li id="source-{{ credit.id | escape }}">
+              <h3>{{ credit.title | escape }}</h3>
+              <p>{{ credit.credit | escape }}</p>
+              <p class="related"><a href="{{ credit.source | escape }}">Original source for {{ credit.title | escape }}</a></p>
+            </li>
+          {% endfor %}
+        </ul>
+        <p class="related"><a href="/assets/generated-backgrounds.json">Generated background credits (JSON)</a></p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

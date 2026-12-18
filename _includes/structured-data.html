@@ -1,0 +1,67 @@
+{%- assign canonical = page.url | absolute_url -%}
+{%- assign site_home = '/' | absolute_url -%}
+{%- assign website_id = site_home | append: '#website' -%}
+{%- assign index_url = '/content-index.html' | absolute_url -%}
+{%- capture structured_data -%}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": {{ website_id | jsonify }},
+      "url": {{ site_home | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "inLanguage": "en"
+    },
+    {
+      "@type": {{ page.schema_type | default: 'WebPage' | jsonify }},
+      "@id": {{ canonical | append: '#webpage' | jsonify }},
+      "url": {{ canonical | jsonify }},
+      "name": {{ page.title | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "inLanguage": "en",
+      "isPartOf": { "@id": {{ website_id | jsonify }} }
+      {%- if page.schema_type == 'CollectionPage' -%},
+      "mainEntity": {
+        "@type": "ItemList",
+        "@id": {{ index_url | append: '#study-guides' | jsonify }},
+        "name": "Study guides and collections",
+        "itemListElement": [
+          {% for guide in site.data.guides %}
+          {
+            "@type": "ListItem",
+            "position": {{ forloop.index }},
+            "item": {
+              "@type": {% if guide.platform %}["WebSite", "LearningResource"]{% else %}"WebSite"{% endif %},
+              "@id": {{ guide.url | jsonify }},
+              "url": {{ guide.url | jsonify }},
+              "name": {{ guide.title_lines | join: ' ' | jsonify }},
+              "description": {{ guide.description | jsonify }}
+              {%- if guide.platform -%},
+              "learningResourceType": {{ guide.platform | jsonify }}
+              {%- endif %}
+            }
+          }{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        ]
+      }
+      {%- endif -%}
+      {%- if page.image_source_index -%},
+      "hasPart": [
+        {% for image in site.data.image_credits %}
+        {
+          "@type": "ImageObject",
+          "@id": {{ index_url | append: '#source-' | append: image.id | jsonify }},
+          "name": {{ image.title | jsonify }},
+          "contentUrl": {{ '/assets/' | append: image.file | absolute_url | jsonify }},
+          "creditText": {{ image.credit | jsonify }},
+          "isBasedOn": {{ image.source | jsonify }}
+        }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]
+      {%- endif %}
+    }
+  ]
+}
+{%- endcapture -%}
+<script type="application/ld+json">{{ structured_data | replace: '<', '\u003c' }}</script>

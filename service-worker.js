@@ -1,8 +1,9 @@
 const cachePrefix = "robey-productions-app-";
-const cacheName = cachePrefix + "4";
+const cacheName = cachePrefix + "5";
 const pages = new Map([
   ["/", "/"],
   ["/index.html", "/"],
+  ["/content-index.html", "/content-index.html"],
   ["/install.html", "/install.html"]
 ]);
 const appFiles = [
