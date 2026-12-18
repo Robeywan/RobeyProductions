@@ -53,8 +53,10 @@ test.describe("Public HTML with JavaScript disabled", () => {
     const douglass = page.locator("#source-frederick-douglass");
     await expect(douglass.getByRole("heading")).toHaveText("Frederick Douglass");
     await expect(douglass).toContainText("April 26, 1870");
-    await expect(douglass.getByRole("link")).toHaveAttribute("href", "https://www.loc.gov/item/2004671911/");
-    const credits = await page.locator('#image-sources li a').evaluateAll(links => links.map(link => link.href));
+    await expect(douglass).toContainText("LC-DIG-ppmsca-69249");
+    await expect(douglass.getByRole("link", { name: "Original source for Frederick Douglass" })).toHaveAttribute("href", "https://www.loc.gov/item/2004671911/");
+    const credits = await page.locator('#image-sources li a[href^="https://"]').evaluateAll(links => links.map(link => link.href));
+    expect(credits.length).toBe(await page.locator("#image-sources li").count());
     expect(credits.every(href => href.startsWith("https://"))).toBe(true);
 
     await page.getByRole("link", { name: "Install Robey Productions" }).click();
@@ -173,9 +175,11 @@ test("structured guide and image data match visible content and working image fi
     const credit = page.locator(`#${new URL(image["@id"]).hash.slice(1)}`);
     await expect(credit.getByRole("heading")).toHaveText(image.name);
     await expect(credit.getByText(image.creditText, { exact: true })).toBeVisible();
-    await expect(credit.getByRole("link")).toHaveAttribute("href", image.isBasedOn);
+    await expect(credit.getByRole("link", { name: `Original source for ${image.name}` })).toHaveAttribute("href", image.isBasedOn);
+    if (image.identifier) await expect(credit).toContainText(image.identifier);
     const asset = new URL(image.contentUrl);
     expect(asset.origin).toBe(origin);
+    await expect(credit.getByRole("link", { name: `View image of ${image.name}` })).toHaveAttribute("href", asset.pathname);
     const response = await request.head(asset.pathname);
     expect(response.ok()).toBe(true);
     expect(response.headers()["content-type"]).toMatch(/^image\//);

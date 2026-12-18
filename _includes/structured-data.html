@@ -56,6 +56,9 @@
           "contentUrl": {{ '/assets/' | append: image.file | absolute_url | jsonify }},
           "creditText": {{ image.credit | jsonify }},
           "isBasedOn": {{ image.source | jsonify }}
+          {%- if image.identifier -%},
+          "identifier": {{ image.identifier | jsonify }}
+          {%- endif %}
         }{% unless forloop.last %},{% endunless %}
         {% endfor %}
       ]

@@ -2,48 +2,56 @@
   file: indigenous-art.jpg
   title: Bandolier (Shoulder) Bag
   source: https://www.clevelandart.org/art/1982.61
+  identifier: "1982.61"
   credit: Anishinaabe (Ojibwe), 1880s? The Cleveland Museum of Art, James Albert and Mary Gardiner Ford Memorial Fund, 1982.61. CC0.
 
 - id: banded-wearing-blanket
   file: blanket.jpg
   title: Banded Wearing Blanket (Diyugi)
   source: https://www.clevelandart.org/art/1921.555
+  identifier: "1921.555"
   credit: Navajo (Diné) or Zuni, c. 1880–90. The Cleveland Museum of Art, Gift of J. H. Wade, 1921.555. CC0.
 
 - id: sitting-bull
   file: indigenous-portrait.jpg
   title: Sitting Bull
   source: https://www.loc.gov/item/94506170/
+  identifier: LC-DIG-ppmsca-39879
   credit: Photographed by D. F. Barry, 1885. Library of Congress. No known restrictions on publication.
 
 - id: george-washington
   file: washington.jpg
   title: George Washington
   source: https://www.loc.gov/resource/det.4a26121/
+  identifier: LC-DIG-det-4a26121
   credit: Historic photographic reproduction of a Gilbert Stuart painting. Detroit Publishing Company collection. Library of Congress. No known restrictions on publication.
 
 - id: abraham-lincoln
   file: lincoln.jpg
   title: Abraham Lincoln
   source: https://www.loc.gov/item/2002725260/
+  identifier: LC-DIG-ppmsca-24019
   credit: November 8, 1863. Library of Congress. No known restrictions on publication.
 
 - id: d-day
   file: military.jpg
   title: Into the Jaws of Death
   source: https://www.archives.gov/research/still-pictures/military
+  identifier: 26-G-2343
   credit: Robert F. Sargent, U.S. Coast Guard, June 6, 1944. National Archives, 26-G-2343. Public domain.
 
 - id: suffrage-parade
   file: history.jpg
   title: Suffrage parade
   source: https://www.loc.gov/pictures/item/2016844711/
+  identifier: LC-DIG-npcc-20233
   credit: March 3, 1913. Library of Congress. No known restrictions on publication.
 
 - id: frederick-douglass
   file: douglass.jpg
   title: Frederick Douglass
   source: https://www.loc.gov/item/2004671911/
+  identifier: LC-DIG-ppmsca-69249
   credit: George Francis Schreiber, April 26, 1870. Library of Congress. No known restrictions on publication.
 
 - id: library-illustration
@@ -56,22 +64,26 @@
   file: worlds-parliament-of-religions.jpg
   title: World’s Parliament of Religions
   source: https://dlg.usg.edu/record/nge_ngen_m-10216
+  identifier: nge_ngen_m-10216
   credit: Chicago, 1893. Digital Library of Georgia and Wikimedia Commons. Public domain.
 
 - id: ellis-island
   file: arriving-at-ellis-island.jpg
   title: Arriving at Ellis Island
   source: https://www.loc.gov/item/2014710704/
+  identifier: LC-DIG-ggbain-30547
   credit: Bain News Service, c. 1915–20. Library of Congress, LC-DIG-ggbain-30547. No known restrictions on publication.
 
 - id: humboldt-railhead
   file: humboldt-railhead.jpg
   title: End of Track, on Humboldt Plains
   source: https://exhibits.lib.usu.edu/items/show/19212
+  identifier: Stereograph 317
   credit: Alfred A. Hart, 1865–69. Library of Congress, via Utah State University Digital Exhibits. Public domain.
 
 - id: mapuche-family
   file: mapuche-family-1890.jpg
   title: Mapuche family, c. 1890
   source: https://www.memoriachilena.gob.cl/602/w3-article-99105.html
+  identifier: MC0004280
   credit: National Library of Chile, Memoria Chilena, MC0004280. Public domain.

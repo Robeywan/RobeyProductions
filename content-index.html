@@ -93,7 +93,13 @@ image_source_index: true
             <li id="source-{{ credit.id | escape }}">
               <h3>{{ credit.title | escape }}</h3>
               <p>{{ credit.credit | escape }}</p>
-              <p class="related"><a href="{{ credit.source | escape }}">Original source for {{ credit.title | escape }}</a></p>
+              {% if credit.identifier %}
+                <p class="related"><strong>Catalogue reference</strong> {{ credit.identifier | escape }}</p>
+              {% endif %}
+              <p class="related">
+                <a href="{{ '/assets/' | append: credit.file | relative_url }}" aria-label="View image of {{ credit.title | escape }}">View image</a> ·
+                <a href="{{ credit.source | escape }}">Original source for {{ credit.title | escape }}</a>
+              </p>
             </li>
           {% endfor %}
         </ul>
