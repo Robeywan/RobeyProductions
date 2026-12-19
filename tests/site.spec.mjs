@@ -224,6 +224,20 @@ test("the collection keeps its desktop and phone card layouts", async ({ page })
   }
 });
 
+test("image source links keep 24-pixel touch targets when they wrap on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${indexPath}#guide-american-political-history`);
+  const guide = page.locator("#guide-american-political-history");
+
+  for (const name of ["George Washington", "Abraham Lincoln"]) {
+    const link = guide.getByRole("link", { name, exact: true });
+    await expect(link).toBeVisible();
+    const { width, height } = await link.boundingBox();
+    expect(width).toBeGreaterThanOrEqual(24);
+    expect(height).toBeGreaterThanOrEqual(24);
+  }
+});
+
 test("the install prompt can be operated with a keyboard", async ({ page }) => {
   await page.goto("/install.html");
   await page.evaluate(() => {
