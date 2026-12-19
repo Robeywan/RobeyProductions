@@ -37,3 +37,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Check accessibility, structured data, and navigation
         run: npm test
+      - name: Check WCAG 2.2 A and AA
+        run: |
+          npm ci --prefix .wcag --ignore-scripts --no-fund --no-audit
+          node .wcag/node_modules/playwright/cli.js install --with-deps --only-shell chromium
+          node .wcag/check.cjs

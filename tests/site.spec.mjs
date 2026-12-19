@@ -105,6 +105,23 @@ test("keyboard users can skip to the collection and open the image credits", asy
   await expect(page.locator("#image-credits")).not.toHaveAttribute("open", "");
 });
 
+test("the family tree has a keyboard-operable study site card and a direct index link", async ({ page }) => {
+  const destination = "https://pfingsten-family-tree.george-robey.chatgpt.site/";
+  await page.route(destination, route => route.fulfill({ status: 200, body: "" }));
+  await page.goto("/#pfingsten-family-tree");
+  const card = page.locator("#pfingsten-family-tree").getByRole("link", { name: /The Pfingsten Family Tree/ });
+  await expect(card).toHaveAttribute("href", destination);
+  await expect(card.getByText("ChatGPT study site", { exact: true })).toBeVisible();
+  await card.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(destination);
+
+  await page.goto(`${indexPath}#guide-pfingsten-family-tree`);
+  const indexEntry = page.locator("#guide-pfingsten-family-tree");
+  await expect(indexEntry.getByRole("link", { name: "The Pfingsten Family Tree", exact: true })).toHaveAttribute("href", destination);
+  await expect(indexEntry.getByRole("link", { name: "Pfingsten Family Library illustration", exact: true })).toHaveAttribute("href", "#source-library-illustration");
+});
+
 test("sitemap, robots, and the HTML index list the canonical public pages", async ({ page, request }) => {
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.ok()).toBe(true);

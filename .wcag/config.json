@@ -1,0 +1,31 @@
+{
+  "root": "_site",
+  "sampleLimit": 8,
+  "redirect": false,
+  "jekyll": true,
+  "probes": [
+    {
+      "name": "Keyboard focus on the family tree card",
+      "file": "index.html",
+      "selector": ".site-list > li:has(+ #pfingsten-family-tree) .site-card",
+      "key": "Tab",
+      "expect": "#pfingsten-family-tree .site-card:focus-visible"
+    },
+    {
+      "name": "Keyboard focus on the family tree link in the content index",
+      "file": "content-index.html",
+      "selector": "#guide-pfingsten-family-tree a[href='/#pfingsten-family-tree']",
+      "key": "Shift+Tab",
+      "expect": "#guide-pfingsten-family-tree h3 a:focus-visible"
+    },
+    {
+      "name": "Historical image credits open by keyboard",
+      "file": "index.html",
+      "selector": "#image-credits summary",
+      "key": "Enter",
+      "expect": "#image-credits[open] li",
+      "dismiss": "Enter"
+    }
+  ],
+  "paths": ["index.html", "content-index.html", "install.html"]
+}

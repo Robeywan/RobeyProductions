@@ -3,6 +3,7 @@ url: https://robeyproductions.com
 baseurl: ""
 encoding: UTF-8
 exclude:
+  - .wcag
   - AGENTS.md
   - README.md
   - Gemfile

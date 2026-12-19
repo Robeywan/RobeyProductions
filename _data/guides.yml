@@ -128,3 +128,17 @@
       width: 665
       height: 1024
       lazy: true
+
+- id: pfingsten-family-tree
+  card_style: family-tree
+  title_lines: [The Pfingsten, Family Tree]
+  url: https://pfingsten-family-tree.george-robey.chatgpt.site/
+  platform: ChatGPT study site
+  category: Family history
+  description: Explore the Pfingsten family tree, ancestor profiles, family history, and archival records.
+  images:
+    - credit: library-illustration
+      alt: ""
+      width: 1536
+      height: 1024
+      lazy: true
