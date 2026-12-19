@@ -15,8 +15,8 @@
 - id: american-military-record
   card_style: military
   title_lines: [The American, Military Record]
-  url: https://theamericanmilitaryrecord.org/
-  domain_parts: [TheAmerican, MilitaryRecord.org]
+  url: https://americanmilitaryrecord.org/
+  domain_parts: [American, MilitaryRecord.org]
   category: Service & history
   description: Explore American military history.
   caption: NORMANDY · JUNE 6, 1944
