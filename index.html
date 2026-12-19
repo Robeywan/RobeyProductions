@@ -65,6 +65,7 @@ site_index: true
     .site-list > li { display:flex; min-width:0; }
     .site-card { width:100%; display:flex; flex-direction:column; text-decoration:none; background:var(--paper); box-shadow:0 8px 25px #1c201b2b; border:1px solid #eee6d7; transition:transform .2s,box-shadow .2s; }
     .site-card:hover { transform:translateY(-5px); box-shadow:0 14px 28px #1c201b3d; }
+    .site-card:focus-visible { outline:3px solid #fff; outline-offset:2px; box-shadow:0 0 0 7px var(--green),0 8px 25px #1c201b2b; }
     .card-art { margin:0; position:relative; height:242px; flex:none; overflow:hidden; background:#777b71; border-bottom:5px solid #526950; }
     .card-art > img { display:block; width:100%; height:100%; object-fit:cover; }
     .indigenous .card-art { background:radial-gradient(ellipse at center,#a5a390,#6f776c); }

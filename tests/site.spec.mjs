@@ -112,7 +112,10 @@ test("the family tree has a keyboard-operable study site card and a direct index
   const card = page.locator("#pfingsten-family-tree").getByRole("link", { name: /The Pfingsten Family Tree/ });
   await expect(card).toHaveAttribute("href", destination);
   await expect(card.getByText("ChatGPT study site", { exact: true })).toBeVisible();
-  await card.focus();
+  await page.locator(".site-list > li:has(+ #pfingsten-family-tree) .site-card").focus();
+  await page.keyboard.press("Tab");
+  await expect(card).toBeFocused();
+  await expect(card).toHaveCSS("outline-style", "solid");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(destination);
 
