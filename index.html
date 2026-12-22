@@ -57,6 +57,23 @@ site_index: true
     .install-link { display:inline-block; margin-top:8px; padding:6px 4px; color:#fff; font-size:13px; line-height:1.4; text-underline-offset:3px; }
     .install-link:focus-visible { outline-color:#fff; }
     .install-link[hidden] { display:none; }
+    .masthead-contact { width:fit-content; max-width:100%; margin:12px 0 0 auto; color:var(--paper); text-align:right; }
+    .masthead-contact p { margin:0 6px 2px; font-size:.875rem; line-height:1.5; }
+    .masthead-contact ul { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px 10px; margin:0; padding:0; list-style:none; }
+    .masthead-contact li { min-width:0; max-width:100%; }
+    .masthead-contact a {
+      display:grid;
+      align-content:center;
+      min-height:44px;
+      padding:4px 6px;
+      font-size:.8125rem;
+      line-height:1.4;
+      overflow-wrap:anywhere;
+      text-decoration:none;
+    }
+    .masthead-contact strong { color:var(--banner-gold); }
+    .masthead-contact a span { text-decoration:underline; text-underline-offset:3px; }
+    .masthead-contact a:focus-visible { outline-color:#fff; outline-offset:1px; }
     .collection { margin-top:32px; scroll-margin-top:24px; }
     .section-heading { display:flex; justify-content:space-between; align-items:center; gap:26px; background:var(--green); color:#fff; padding:22px 26px; margin-bottom:20px; text-transform:uppercase; }
     h2 { font-family:Georgia, 'Times New Roman', serif; font-size:32px; font-weight:400; letter-spacing:-.5px; margin-bottom:0; }
@@ -162,6 +179,8 @@ site_index: true
       h1 span { font-size:11px; letter-spacing:.27em; }
       .shell { width:calc(100% - 36px); }
       .masthead-introduction { font-size:16px; line-height:1.85; margin-top:20px; }
+      .masthead-contact { margin-inline:auto; text-align:center; }
+      .masthead-contact ul { justify-content:center; }
       .collection { margin-top:25px; }
       .section-heading { padding:18px 20px; margin-bottom:18px; flex-direction:column; align-items:flex-start; gap:12px; }
       h2 { font-size:27px; }
@@ -205,6 +224,15 @@ site_index: true
     <h1><span>WELCOME TO</span>ROBEY PRODUCTIONS</h1>
     <p class="masthead-introduction">A free archive of history study guides for students, teachers, researchers and anyone curious about the past. Explore any of the growing historical websites.</p>
     <a class="install-link" href="/install.html" data-install-trigger>Install app</a>
+    <nav class="masthead-contact" aria-labelledby="contact-george">
+      <p id="contact-george">If you want to contact George</p>
+      <ul role="list">
+        <li><a href="https://www.tiktok.com/@robeywan700"><strong>TikTok</strong> <span>@robeywan700</span></a></li>
+        <li><a href="https://www.instagram.com/robeyproductions/"><strong>Instagram</strong> <span>@robeyproductions</span></a></li>
+        <li><a href="https://x.com/GeorgeDRobey"><strong>X</strong> <span>@GeorgeDRobey</span></a></li>
+        <li><a href="https://www.youtube.com/@robeyproductions"><strong>YouTube</strong> <span>@robeyproductions</span></a></li>
+      </ul>
+    </nav>
   </header>
   <main id="main" class="shell" tabindex="-1">
     <section class="collection" id="collection" aria-labelledby="collection-title">

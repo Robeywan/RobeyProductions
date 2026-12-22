@@ -68,6 +68,41 @@ test.describe("Public HTML with JavaScript disabled", () => {
     await expect(page.getByText("Safari on a Mac", { exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "Content index" })).toBeVisible();
   });
+
+  test("George's contact links are readable and keyboard operable at desktop and phone widths", async ({ page }) => {
+    const profiles = [
+      ["TikTok @robeywan700", "https://www.tiktok.com/@robeywan700"],
+      ["Instagram @robeyproductions", "https://www.instagram.com/robeyproductions/"],
+      ["X @GeorgeDRobey", "https://x.com/GeorgeDRobey"],
+      ["YouTube @robeyproductions", "https://www.youtube.com/@robeyproductions"]
+    ];
+    const youtube = profiles.at(-1)[1];
+    await page.route(youtube, route => route.fulfill({ status: 200, body: "" }));
+
+    for (const width of [1280, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const contact = page.getByRole("banner").getByRole("navigation", { name: "If you want to contact George" });
+      await expect(contact.getByRole("link")).toHaveCount(profiles.length);
+      await page.getByRole("link", { name: "Install app", exact: true }).focus();
+
+      for (const [name, url] of profiles) {
+        const link = contact.getByRole("link", { name, exact: true });
+        await expect(link).toHaveAttribute("href", url);
+        const bounds = await link.boundingBox();
+        expect(bounds.width).toBeGreaterThanOrEqual(24);
+        expect(bounds.height).toBeGreaterThanOrEqual(44);
+        expect(bounds.x).toBeGreaterThanOrEqual(0);
+        expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
+        await page.keyboard.press("Tab");
+        await expect(link).toBeFocused();
+        await expect(link).toHaveCSS("outline-style", "solid");
+      }
+
+      await page.keyboard.press("Enter");
+      await expect(page).toHaveURL(youtube);
+    }
+  });
 });
 
 for (const route of publicRoutes) {

@@ -5,6 +5,13 @@
   "jekyll": true,
   "probes": [
     {
+      "name": "Keyboard focus on the homepage social links",
+      "file": "index.html",
+      "selector": ".install-link",
+      "key": "Tab",
+      "expect": ".masthead-contact a[href='https://www.tiktok.com/@robeywan700']:focus-visible"
+    },
+    {
       "name": "Keyboard focus on the family tree card",
       "file": "index.html",
       "selector": ".site-list > li:has(+ #pfingsten-family-tree) .site-card",
