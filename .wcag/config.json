@@ -26,6 +26,20 @@
       "expect": "#guide-american-political-history h3 a[href='https://americanpoliticalhistory.com/']:focus-visible"
     },
     {
+      "name": "Keyboard focus on the Religion of America card",
+      "file": "index.html",
+      "selector": ".site-list > li:has(+ #religion-of-america) .site-card",
+      "key": "Tab",
+      "expect": "#religion-of-america a[href='https://americanreligioushistory.com/']:focus-visible"
+    },
+    {
+      "name": "Keyboard focus on the Religion of America link in the content index",
+      "file": "content-index.html",
+      "selector": "#guide-religion-of-america a[href='/#religion-of-america']",
+      "key": "Shift+Tab",
+      "expect": "#guide-religion-of-america h3 a[href='https://americanreligioushistory.com/']:focus-visible"
+    },
+    {
       "name": "Keyboard focus on the family tree card",
       "file": "index.html",
       "selector": ".site-list > li:has(+ #pfingsten-family-tree) .site-card",

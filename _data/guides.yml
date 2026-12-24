@@ -57,8 +57,8 @@
 - id: religion-of-america
   card_style: religion
   title_lines: [Religion of America]
-  url: https://religionofamerica.org/
-  domain_parts: [ReligionOfAmerica.org]
+  url: https://americanreligioushistory.com/
+  domain_parts: [American, ReligiousHistory.com]
   category: Faith & society
   description: Explore religious history and changing beliefs in America by year and by state.
   caption: WORLD’S PARLIAMENT OF RELIGIONS · 1893
