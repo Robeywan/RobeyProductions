@@ -27,8 +27,8 @@
 - id: american-political-history
   card_style: politics
   title_lines: [American, Political History]
-  url: https://americanpoliticalhistory.org/
-  domain_parts: [American, PoliticalHistory.org]
+  url: https://americanpoliticalhistory.com/
+  domain_parts: [American, PoliticalHistory.com]
   category: Politics & the presidency
   description: Explore American political history.
   caption: PRESIDENTS & POLITICAL HISTORY

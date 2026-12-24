@@ -33,6 +33,10 @@ test.describe("Public HTML with JavaScript disabled", () => {
     expect(homeGuides.length).toBeGreaterThan(0);
     expect(new Set(homeGuides.map(guide => guide.anchor)).size).toBe(homeGuides.length);
 
+    const politicsCard = page.locator("#american-political-history").getByRole("link");
+    await expect(politicsCard).toHaveAttribute("href", "https://americanpoliticalhistory.com/");
+    await expect(politicsCard.locator(".domain")).toHaveText("AmericanPoliticalHistory.com");
+
     await page.getByRole("link", { name: "Content index", exact: true }).click();
     await expect(page).toHaveURL(indexPath);
     const indexGuides = page.locator("#study-guides > ul > li");

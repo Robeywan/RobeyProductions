@@ -12,6 +12,20 @@
       "expect": ".masthead-contact a[href='https://www.tiktok.com/@robeywan700']:focus-visible"
     },
     {
+      "name": "Keyboard focus on the American Political History card",
+      "file": "index.html",
+      "selector": ".site-list > li:has(+ #american-political-history) .site-card",
+      "key": "Tab",
+      "expect": "#american-political-history a[href='https://americanpoliticalhistory.com/']:focus-visible"
+    },
+    {
+      "name": "Keyboard focus on the American Political History link in the content index",
+      "file": "content-index.html",
+      "selector": "#guide-american-political-history a[href='/#american-political-history']",
+      "key": "Shift+Tab",
+      "expect": "#guide-american-political-history h3 a[href='https://americanpoliticalhistory.com/']:focus-visible"
+    },
+    {
       "name": "Keyboard focus on the family tree card",
       "file": "index.html",
       "selector": ".site-list > li:has(+ #pfingsten-family-tree) .site-card",
