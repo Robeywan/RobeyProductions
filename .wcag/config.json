@@ -12,6 +12,20 @@
       "expect": ".masthead-contact a[href='https://www.tiktok.com/@robeywan700']:focus-visible"
     },
     {
+      "name": "Keyboard focus on the American Military Record card",
+      "file": "index.html",
+      "selector": ".site-list > li:has(+ #american-military-record) .site-card",
+      "key": "Tab",
+      "expect": "#american-military-record a[href='https://americanmilitaryrecord.com/']:focus-visible"
+    },
+    {
+      "name": "Keyboard focus on the American Military Record link in the content index",
+      "file": "content-index.html",
+      "selector": "#guide-american-military-record a[href='/#american-military-record']",
+      "key": "Shift+Tab",
+      "expect": "#guide-american-military-record h3 a[href='https://americanmilitaryrecord.com/']:focus-visible"
+    },
+    {
       "name": "Keyboard focus on the American Political History card",
       "file": "index.html",
       "selector": ".site-list > li:has(+ #american-political-history) .site-card",

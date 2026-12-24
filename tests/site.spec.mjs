@@ -34,6 +34,7 @@ test.describe("Public HTML with JavaScript disabled", () => {
     expect(new Set(homeGuides.map(guide => guide.anchor)).size).toBe(homeGuides.length);
 
     for (const [guideId, title, domain] of [
+      ["american-military-record", "The American Military Record", "AmericanMilitaryRecord.com"],
       ["american-political-history", "American Political History", "AmericanPoliticalHistory.com"],
       ["religion-of-america", "American Religious History", "AmericanReligiousHistory.com"]
     ]) {
