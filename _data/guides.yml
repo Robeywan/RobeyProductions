@@ -56,7 +56,7 @@
 
 - id: religion-of-america
   card_style: religion
-  title_lines: [Religion of America]
+  title_lines: [American, Religious History]
   url: https://americanreligioushistory.com/
   domain_parts: [American, ReligiousHistory.com]
   category: Faith & society

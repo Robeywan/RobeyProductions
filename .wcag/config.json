@@ -26,14 +26,14 @@
       "expect": "#guide-american-political-history h3 a[href='https://americanpoliticalhistory.com/']:focus-visible"
     },
     {
-      "name": "Keyboard focus on the Religion of America card",
+      "name": "Keyboard focus on the American Religious History card",
       "file": "index.html",
       "selector": ".site-list > li:has(+ #religion-of-america) .site-card",
       "key": "Tab",
       "expect": "#religion-of-america a[href='https://americanreligioushistory.com/']:focus-visible"
     },
     {
-      "name": "Keyboard focus on the Religion of America link in the content index",
+      "name": "Keyboard focus on the American Religious History link in the content index",
       "file": "content-index.html",
       "selector": "#guide-religion-of-america a[href='/#religion-of-america']",
       "key": "Shift+Tab",

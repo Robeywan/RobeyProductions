@@ -33,11 +33,12 @@ test.describe("Public HTML with JavaScript disabled", () => {
     expect(homeGuides.length).toBeGreaterThan(0);
     expect(new Set(homeGuides.map(guide => guide.anchor)).size).toBe(homeGuides.length);
 
-    for (const [guideId, domain] of [
-      ["american-political-history", "AmericanPoliticalHistory.com"],
-      ["religion-of-america", "AmericanReligiousHistory.com"]
+    for (const [guideId, title, domain] of [
+      ["american-political-history", "American Political History", "AmericanPoliticalHistory.com"],
+      ["religion-of-america", "American Religious History", "AmericanReligiousHistory.com"]
     ]) {
       const card = page.locator(`#${guideId}`).getByRole("link");
+      await expect(card.getByRole("heading", { name: title, exact: true })).toBeVisible();
       await expect(card).toHaveAttribute("href", `https://${domain.toLowerCase()}/`);
       await expect(card.locator(".domain")).toHaveText(domain);
     }
