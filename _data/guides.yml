@@ -142,3 +142,16 @@
       width: 1536
       height: 1024
       lazy: true
+
+- id: equality-and-liberty
+  card_style: equality-liberty
+  title_lines: [Equality and Liberty]
+  url: https://equalityandliberty.com/
+  domain_parts: [equalityandliberty.com]
+  category: Political philosophy
+  description: Compare ideas about freedom and equality across history with illustrated readings and a world map.
+  caption: SUFFRAGE PARADE · 1913
+  images:
+    - credit: suffrage-parade
+      alt: A crowd fills a Washington, D.C., street during the 1913 suffrage parade.
+      lazy: true

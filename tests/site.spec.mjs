@@ -36,7 +36,8 @@ test.describe("Public HTML with JavaScript disabled", () => {
     for (const [guideId, title, domain] of [
       ["american-military-record", "The American Military Record", "AmericanMilitaryRecord.com"],
       ["american-political-history", "American Political History", "AmericanPoliticalHistory.com"],
-      ["religion-of-america", "American Religious History", "AmericanReligiousHistory.com"]
+      ["religion-of-america", "American Religious History", "AmericanReligiousHistory.com"],
+      ["equality-and-liberty", "Equality and Liberty", "equalityandliberty.com"]
     ]) {
       const card = page.locator(`#${guideId}`).getByRole("link");
       await expect(card.getByRole("heading", { name: title, exact: true })).toBeVisible();

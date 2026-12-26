@@ -68,6 +68,20 @@
       "expect": "#guide-pfingsten-family-tree h3 a:focus-visible"
     },
     {
+      "name": "Keyboard focus on the Equality and Liberty card",
+      "file": "index.html",
+      "selector": ".site-list > li:has(+ #equality-and-liberty) .site-card",
+      "key": "Tab",
+      "expect": "#equality-and-liberty a[href='https://equalityandliberty.com/']:focus-visible"
+    },
+    {
+      "name": "Keyboard focus on the Equality and Liberty link in the content index",
+      "file": "content-index.html",
+      "selector": "#guide-equality-and-liberty a[href='/#equality-and-liberty']",
+      "key": "Shift+Tab",
+      "expect": "#guide-equality-and-liberty h3 a[href='https://equalityandliberty.com/']:focus-visible"
+    },
+    {
       "name": "Historical image credits open by keyboard",
       "file": "index.html",
       "selector": "#image-credits summary",
